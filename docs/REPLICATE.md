@@ -89,6 +89,14 @@ sudo dd if=out/lx2160ardb-sdcard.img of=/dev/sdX bs=4M conv=fsync status=progres
 `mk-rootfs.sh` installs your `~/.ssh/id_ed25519.pub` and sets console logins
 (see the script). Change them after the first boot.
 
+Or use the prebuilt card from the release (`lx2160ardb-sdcard.img.xz`, logins
+`root`/`root` and `wimmo`/`lx2160`; its SSH host keys are shared, so
+regenerate them with `rm /etc/ssh/ssh_host_* && dpkg-reconfigure openssh-server`):
+
+```sh
+xzcat lx2160ardb-sdcard.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+```
+
 Put the card in the board, set SW1 to `1000 1000` (SD) and power on. Debian
 should reach a login prompt on the console and get a DHCP address on DPMAC17.
 
